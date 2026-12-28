@@ -67,6 +67,45 @@ gate is inherently probabilistic — it depends on LLM synthesis and LLM
 judging on both sides — so a single passing run is evidence the pipeline
 works, not a permanent guarantee every future run passes.
 
+## The Phase 2 pass rule: repeat runs (`src/repeat-runs.ts`, `scripts/run-repeat-gate.mjs`)
+
+Decided by Kevin on 2026-12-27. One run of this gate is partly luck: the
+September single-file gate passed 7 of 7, then 6 of 7 on a rerun. So
+Phase 2 closes on repeated runs, not one:
+
+- **5 fresh runs** per fixture: ingest once, then a new synthesis and a new
+  gate each run, so the rule measures the agent rather than one bundle;
+- **each question passes in at least 4 of the 5**;
+- **every answer cites in every run**: a missing citation fails the
+  fixture even when the question otherwise passes 4 of 5;
+- **every run's bundle passes strict provenance** (`AGENTS.md` Section 4);
+- fewer than 5 completed runs is not a pass.
+
+`runCompetencyGate` is unchanged: within one run, a question still passes
+only if it is both as good as the source and cited. `tallyRepeatRuns`
+applies the rule across runs and is covered offline by
+`test/repeat-runs.test.ts`.
+
+```
+export ENCAP_PDF_EXTRACTOR_CMD=$(pwd)/.venv-docling/bin/docling
+node eval/runner/scripts/run-repeat-gate.mjs afdp-3-0-1-command-and-control
+node eval/runner/scripts/run-repeat-gate.mjs afdp-3-0-1-and-3-36-excerpts
+```
+
+The first is the single-file case. The second is the multi-file case,
+graded against `fixtures/competency-questions/afdp-3-0-1-and-3-36-excerpts.question-set.json`
+on the same ~15000-character opening excerpts the demo below uses (full
+documents still time out; see below). The script checks each PDF's SHA-256
+against `fixtures/doctrine/manifest.json` before ingesting it, and writes
+every run's bundle and result, plus `tally.json`, to
+`.gate-output/repeat/<fixtureId>/<timestamp>/` (gitignored). Billed: each
+run costs one synthesis plus three calls per question.
+
+Two of the multi-file questions (`multi-role-sortie-authority`,
+`mission-command-and-cc-dc-de`) rest on text near the end of the excerpt.
+The excerpt boundary was estimated with `pdftotext`, not docling, so check
+on the first real run that docling's excerpt still contains it.
+
 ## Running the multi-file demo for real (`scripts/run-multifile-demo.mjs`)
 
 ```
