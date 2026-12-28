@@ -1,0 +1,43 @@
+{
+  "$schema": "./question-set.schema.json",
+  "fixtureId": "afdp-3-0-1-and-3-36-excerpts",
+  "description": "Phase 2 multi-file gate: questions answerable only by combining the opening excerpts (first ~15000 characters of ingest Markdown, PDF pages 1-7) of AFDP 3-0.1 Command and Control and AFDP 3-36 Air Mobility Operations, the same excerpts run-multifile-demo.mjs and run-repeat-gate.mjs use. Drafted 2026-12-27 for Kevin's review.",
+  "questions": [
+    {
+      "id": "c2-definition-across-both",
+      "question": "Both publications define command and control. What is the definition, do the two documents agree on it, and how does each place C2 among the joint functions?",
+      "expectedAnswerNotes": "Same definition in both: the exercise of authority and direction by a properly designated commander over assigned and attached forces in the accomplishment of a/the mission. AFDP 3-0.1 calls C2 one of the seven joint functions and the central one, because it affects and connects all the others. AFDP 3-36 treats C2 as one of the joint functions that rapid global mobility supports, and one of the three it supports especially. Must cite both documents.",
+      "sourceAnchor": "AFDP 3-0.1 p. 1 (PDF p. 4); AFDP 3-36 pp. 1 and 3 (PDF pp. 3 and 5)"
+    },
+    {
+      "id": "mobility-contribution-to-c2",
+      "question": "AFDP 3-0.1 calls C2 the central joint function. According to AFDP 3-36, how do air mobility forces contribute to that function?",
+      "expectedAnswerNotes": "From AFDP 3-36: rapid global mobility contributes through C2 elements operating within a unique Service C2 system; Global Air Mobility Support System (GAMSS) forces may often serve as the initial C2 elements for deploying forces; as mobility aircraft move and maneuver forces they enable rapid, scalable growth of the overall C2 system. The answer should connect this to AFDP 3-0.1's framing of C2 as central. Must cite both documents.",
+      "sourceAnchor": "AFDP 3-0.1 p. 1 (PDF p. 4); AFDP 3-36 p. 3 (PDF p. 5)"
+    },
+    {
+      "id": "ooda-in-both",
+      "question": "Both publications draw on the observe-orient-decide-act idea. Where does each one use it, and for what purpose?",
+      "expectedAnswerNotes": "AFDP 3-0.1: its commander's decision cycle (understand, visualize, decide, direct) is representative of other models such as Boyd's OODA loop; the purpose of any decision cycle is to make decisions with advantageous speed. AFDP 3-36: in the Agile Combat Employment (ACE) discussion, ACE positions USAF forces to observe, orient, decide, and act in concert across all domains, with air mobility as a critical enabler that moves forces between enduring and dispersed locations. Must cite both documents.",
+      "sourceAnchor": "AFDP 3-0.1 p. 2 (PDF p. 5); AFDP 3-36 p. 4 (PDF p. 6)"
+    },
+    {
+      "id": "multi-role-sortie-authority",
+      "question": "Who should normally hold C2 of air mobility aircraft flying multi-role missions on the same sortie, and what two roles does AFDP 3-0.1 say that kind of commander generally exercises?",
+      "expectedAnswerNotes": "AFDP 3-36: C2 of air mobility aircraft performing multi-role missions on the same sortie should be vested in one authority, normally the theater commander of Air Force forces (COMAFFOR); the preferred command relationship for intertheater MAF is USTRANSCOM supporting the combatant commanders. AFDP 3-0.1: the air component commander generally acts both as COMAFFOR over USAF forces (usually delegated OPCON) and as JFACC over joint air forces (usually delegated TACON). Must cite both documents.",
+      "sourceAnchor": "AFDP 3-0.1 p. 2 (PDF p. 5); AFDP 3-36 pp. 4-5 (PDF pp. 6-7)"
+    },
+    {
+      "id": "c2-process-and-mobility-functions",
+      "question": "AFDP 3-0.1 says the C2 process captures many cycles inside the air component. What are the process's four activities, which mobility-related cycle does it name, and which four core functions does AFDP 3-36 sort air mobility operations into?",
+      "expectedAnswerNotes": "AFDP 3-0.1: the C2 process has four major activities, planning, preparing, executing, and assessing, and captures processes and cycles such as the air tasking cycle, the targeting cycle, and the airlift cycle. AFDP 3-36: to fulfill rapid global mobility, air mobility operations are classified into four core functions: airlift, air refueling, aeromedical evacuation, and air mobility support. A good answer links the airlift cycle to the airlift core function. Must cite both documents.",
+      "sourceAnchor": "AFDP 3-0.1 p. 1 (PDF p. 4); AFDP 3-36 p. 1 (PDF p. 3)"
+    },
+    {
+      "id": "mission-command-and-cc-dc-de",
+      "question": "How does each publication connect mission command to the Centralized Command-Distributed Control-Decentralized Execution framework, and which one develops the framework in depth?",
+      "expectedAnswerNotes": "AFDP 3-0.1: presents mission command as implemented through CC-DC-DE, with Distributed Control as the dominant focus of the revision ('what is distributed, to whom, and for what purpose': authority, subordinate commanders, to conduct the C2 process). AFDP 3-36: lists mission command among the airpower tenets that shape air mobility operations and defines it as the USAF's approach to C2 that empowers subordinate decision-making for flexibility, initiative, and responsiveness. Its sentence placing air mobility within CC-DC-DE falls at the very end of the excerpt, so credit it if present but do not require it. A good answer says AFDP 3-0.1 is the one that develops the framework. Must cite both documents.",
+      "sourceAnchor": "AFDP 3-0.1 Foreword p. i (PDF p. 3); AFDP 3-36 pp. 4-5 (PDF pp. 6-7)"
+    }
+  ]
+}
